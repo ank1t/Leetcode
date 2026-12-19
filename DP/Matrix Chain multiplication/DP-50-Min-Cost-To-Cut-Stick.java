@@ -44,10 +44,13 @@ class Solution {
                         memoization(cuts, startIndex, i - 1, dp);
 
             min = Math.min(cost, min);
-            dp[startIndex][endIndex] = min;
         }
 
-        return dp[startIndex][endIndex];
+        return dp[startIndex][endIndex] = min;
+    }
+
+    int tabulation(int[] cuts) {
+
     }
 }
 
