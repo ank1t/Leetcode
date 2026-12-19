@@ -41,6 +41,9 @@ class Solution {
         return dp[i][j] = max;
     }
 
+    int tabulation(int[] nums) {
+
+    }
 }
 
 class Scratch {
