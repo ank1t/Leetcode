@@ -32,6 +32,7 @@ class Solution {
         return min;
     }
 
+    //O(N^2) * O(N)
     int memoization(int[] cuts, int startIndex, int endIndex, int[][] dp) {
         if(startIndex > endIndex) return 0;
 
@@ -49,8 +50,35 @@ class Solution {
         return dp[startIndex][endIndex] = min;
     }
 
-    int tabulation(int[] cuts) {
+    int tabulation(int[] cuts, int n) {
+        if(cuts.length == 1) return n;
 
+        Arrays.sort(cuts);
+        int[] arr = new int[cuts.length + 2];
+        for(int k = 0;k < arr.length;k++) {
+            if(k == 0) arr[k] = 0;
+            else if(k == arr.length - 1) arr[k] = n;
+            else arr[k] = cuts[k - 1];
+        }
+        int c = cuts.length;
+        int[][] dp = new int[arr.length][arr.length];
+
+        for (int i = c; i >= 1; i--) {
+            for (int j = 1; j <= c; j++) {
+                if (i > j) continue;
+                int min = Integer.MAX_VALUE;
+
+                for (int k = i; k <= j; k++) {
+                    int cost = arr[j + 1] - arr[i - 1] +
+                            dp[k + 1][j] +
+                            dp[i][k - 1];
+
+                    min = Math.min(cost, min);
+                }
+                dp[i][j] = min;
+            }
+        }
+        return dp[1][c];
     }
 }
 
@@ -59,6 +87,6 @@ class Scratch {
         Solution sol = new Solution();
         int n = 7;
         int[] cuts = new int[]{1, 3, 4, 5};
-        System.out.println(sol.minCost(n, cuts));
+        System.out.println(sol.tabulation(cuts, n));
     }
 }
