@@ -2,26 +2,43 @@ import java.util.*;
 
 class Solution {
     public int minCut(String s) {
-        return recursion(s, 0, 0);
+        int[] dp = new int[s.length()];
+        Arrays.fill(dp, -1);
+        return memoization(s, 0, dp);
     }
 
-    private int recursion(String s, int startIndex, int endIndex) {
-        if(startIndex == s.length() || endIndex == s.length()) return 1_000_000;
+    private int recursion(String s, int i) {
+        if(i == s.length()) return 0;
 
-        int pick = 0;
-        if(isPalindrome(s, startIndex, endIndex)) {
-            pick = 1 + recursion(s, endIndex + 1, endIndex + 1);
-            int notPick = recursion(s, startIndex, endIndex + 1);
+        int minCuts = Integer.MAX_VALUE;
+        for(int k = i;k < s.length();k++) {
+            if(isPalindrome(s, i, k)) {
+                int cuts = 1 + recursion(s, k + 1);
+                minCuts = Math.min(minCuts, cuts);
+            }
         }
-
-
-        return Math.min(pick, notPick);
+        return minCuts;
     }
 
-    private boolean isPalindrome(String s, int startIndex, int endIndex) {
+    private int memoization(String s, int i, int[] dp) {
+        if(i == s.length()) return 0;
+
+        if(dp[i] != -1) return dp[i];
+
+        int minCuts = Integer.MAX_VALUE;
+        for(int k = i;k < s.length();k++) {
+            if(isPalindrome(s, i, k)) {
+                int cuts = 1 + recursion(s, k + 1, dp);
+                minCuts = Math.min(minCuts, cuts);
+            }
+        }
+        return dp[i] = minCuts;
+    }
+
+    private boolean isPalindrome(String s, int i, int j) {
         int index = 0;
-        while(startIndex + index <= endIndex - index) {
-            if(s.charAt(startIndex + index) != s.charAt(endIndex - index)) return false;
+        while(i + index <= j - index) {
+            if(s.charAt(i + index) != s.charAt(j - index)) return false;
             index++;
         }
         return true;
@@ -31,6 +48,6 @@ class Solution {
 class Scratch {
     public static void main(String[] args) {
         Solution sol = new Solution();
-        System.out.println(sol.minCut("aab"));;
+        System.out.println(sol.minCut("bababcbadcede") - 1);;
     }
 }
