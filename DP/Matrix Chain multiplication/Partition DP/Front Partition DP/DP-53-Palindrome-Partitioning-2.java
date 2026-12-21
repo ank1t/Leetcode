@@ -28,11 +28,27 @@ class Solution {
         int minCuts = Integer.MAX_VALUE;
         for(int k = i;k < s.length();k++) {
             if(isPalindrome(s, i, k)) {
-                int cuts = 1 + recursion(s, k + 1, dp);
+                int cuts = 1 + memoization(s, k + 1, dp);
                 minCuts = Math.min(minCuts, cuts);
             }
         }
         return dp[i] = minCuts;
+    }
+
+    int tabulation(String s) {
+        int[] dp = new int[s.length() + 1];
+
+        for(int i = s.length() - 1;i >= 0 ;i--) {
+            int minCuts = Integer.MAX_VALUE;
+            for (int k = i; k < s.length(); k++) {
+                if (isPalindrome(s, i, k)) {
+                    int cuts = 1 + dp[k + 1];
+                    minCuts = Math.min(minCuts, cuts);
+                }
+            }
+            dp[i] = minCuts;
+        }
+        return dp[0];
     }
 
     private boolean isPalindrome(String s, int i, int j) {
@@ -48,6 +64,6 @@ class Solution {
 class Scratch {
     public static void main(String[] args) {
         Solution sol = new Solution();
-        System.out.println(sol.minCut("bababcbadcede") - 1);;
+        System.out.println(sol.tabulation("bababcbadcede") - 1);;
     }
 }
