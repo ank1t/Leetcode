@@ -1,0 +1,7 @@
+Types of Binarytress:
+1. Full BT - Every node will have 0/2 children
+2. Complete BT - All levels are completely filled except last level. Last level has
+nodes as left as possible
+3. Perfect BT - All leaf nodes are at the same level
+4. Balanced BT - Height max of log(n)
+5. Degenerate BT - Skewed tree
