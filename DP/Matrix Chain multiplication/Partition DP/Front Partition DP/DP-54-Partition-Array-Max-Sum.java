@@ -1,5 +1,7 @@
 import java.util.*;
 
+//https://leetcode.com/problems/partition-array-for-maximum-sum/description/
+
 class Solution {
     public int maxSumAfterPartitioning(int[] arr, int k) {
         int[] dp = new int[arr.length];

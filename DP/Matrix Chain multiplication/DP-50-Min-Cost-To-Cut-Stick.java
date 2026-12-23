@@ -1,5 +1,6 @@
 import java.util.*;
 
+//https://leetcode.com/problems/minimum-cost-to-cut-a-stick/description/
 class Solution {
     public int minCost(int n, int[] cuts) {
         if(cuts.length == 1) return n;

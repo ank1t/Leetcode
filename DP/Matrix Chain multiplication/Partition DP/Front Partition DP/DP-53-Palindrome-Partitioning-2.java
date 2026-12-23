@@ -1,5 +1,6 @@
 import java.util.*;
 
+//https://leetcode.com/problems/palindrome-partitioning-ii/description/
 class Solution {
     public int minCut(String s) {
         int[] dp = new int[s.length()];

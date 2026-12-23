@@ -1,5 +1,6 @@
 import java.util.*;
 
+//https://leetcode.com/problems/count-square-submatrices-with-all-ones/description/
 class Solution {
     public int countSquares(int[][] matrix) {
         int rows = matrix.length;
