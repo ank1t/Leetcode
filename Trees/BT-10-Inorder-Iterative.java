@@ -27,10 +27,9 @@ class Solution {
                 stack.push(stack.peek().left);
             } else {
                 TreeNode topNode = stack.pop();
+                if(stack.isEmpty()) break;
                 if(topNode == null) {
-                    if(!stack.isEmpty()) {
-                        topNode = stack.pop();
-                    } else continue;
+                    topNode = stack.pop();
                 }
                 ans.add(topNode.val);
                 stack.add(topNode.right);
