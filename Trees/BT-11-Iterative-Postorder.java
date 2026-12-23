@@ -25,10 +25,10 @@ class Solution {
         stack1.add(root);
 
         while(!stack1.isEmpty()) {
-            TreeNode node = stack1.pop();
-            if(node.left != null) stack1.push(node.left);
-            if(node.right != null) stack1.push(node.right);
-            stack2.push(node.val);
+            root = stack1.pop();
+            if(root.left != null) stack1.push(root.left);
+            if(root.right != null) stack1.push(root.right);
+            stack2.push(root.val);
         }
 
         while(!stack2.isEmpty()) ans.add(stack2.pop());
