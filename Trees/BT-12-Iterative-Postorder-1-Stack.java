@@ -15,7 +15,7 @@ class TreeNode {
 
 //https://leetcode.com/problems/binary-tree-postorder-traversal/description/
 class Solution {
-    //2 stacks
+    //1 stack
     public List<Integer> postorderTraversal(TreeNode root) {
         List<Integer> ans = new ArrayList<Integer>();
         if(root == null) return ans;
