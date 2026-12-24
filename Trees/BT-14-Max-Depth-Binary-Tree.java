@@ -1,6 +1,6 @@
 import java.util.*;
 
-public class TreeNode {
+class TreeNode {
     int val;
     TreeNode left;
     TreeNode right;
@@ -15,7 +15,16 @@ public class TreeNode {
 
 class Solution {
     public int maxDepth(TreeNode root) {
+        return recursion(root);
+    }
 
+    int recursion(TreeNode root) {
+        if(root == null) return 0;
+
+        int left = 1 + recursion(root.left);
+        int right = 1 + recursion(root.right);
+
+        return Math.max(left, right);
     }
 }
 
