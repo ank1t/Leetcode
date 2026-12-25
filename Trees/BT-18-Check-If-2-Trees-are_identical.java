@@ -22,12 +22,7 @@ class Solution {
         if(p == null || q == null) return p == q;
         if(p.val != q.val) return false;
 
-        boolean left = check(p.left, q.left);
-        if(!left) return false;
-        boolean right = check(p.right, q.right);
-        if(!right) return false;
-
-        return true;
+        return check(p.left, q.left) && check(p.right, q.right);
     }
 }
 
