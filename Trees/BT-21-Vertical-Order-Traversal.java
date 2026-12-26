@@ -40,12 +40,8 @@ class Solution {
         while(!q.isEmpty()) {
             Tuple tuple = q.poll();
 
-            if(!map.containsKey(tuple.row)) {
-                map.put(tuple.row, new TreeMap<>());
-            }
-            if(!map.get(tuple.row).containsKey(tuple.col)) {
-                map.get(tuple.row).put(tuple.col, new PriorityQueue<>());
-            }
+            map.putIfAbsent(tuple.row, new TreeMap<>());
+            map.get(tuple.row).putIfAbsent(tuple.col, new PriorityQueue<>());
             map.get(tuple.row).get(tuple.col).offer(tuple.node.val);
 
             if(tuple.node.left != null) {
