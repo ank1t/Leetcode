@@ -43,7 +43,7 @@ class Solution {
             for(int i = 0;i < qSize;i++) {
                 TreeNode node = q.poll();
 
-                list.add(node == null ? 0 : node.val);
+                list.add(node == null ? 101 : node.val);
                 if(node != null) q.offer(node.left);
                 if(node != null) q.offer(node.right);
             }
