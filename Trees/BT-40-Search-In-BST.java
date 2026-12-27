@@ -8,15 +8,11 @@ class Solution {
     TreeNode search(TreeNode node, int val) {
         if(node == null || node.val == val) return node;
 
-        TreeNode result = null;
-
         if(node.val > val) {
-            result = search(node.left, val);
+            return search(node.left, val);
         } else {
-            result = search(node.right, val);
+            return search(node.right, val);
         }
-
-        return result;
     }
 }
 
