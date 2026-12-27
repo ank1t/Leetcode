@@ -6,3 +6,11 @@ nodes as left as possible
 4. Balanced BT - A balanced binary tree (most commonly height-balanced) is a binary tree where the left and right subtrees of every node differ in height by at most 1,
                     keeping the tree's height around (O(log n))
 5. Degenerate BT - Skewed tree
+
+0 based indexing:
+left index of an index i = 2i + 1
+right index of an index i = 2i + 2
+
+1 based indexing
+left index of an index i = 2i
+right index of an index i = 2i + 1
