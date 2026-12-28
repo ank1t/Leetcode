@@ -12,12 +12,14 @@ class Solution {
                     if(root.left != null && root.left.val == key) {
                         root.left = helper(root.left);
                         break;
-                    } else root = root.left;
+                    }
+                    root = root.left;
                 } else {
                     if(root.right != null && root.right.val == key) {
                         root.right = helper(root.right);
                         break;
-                    } else root = root.right;
+                    }
+                    root = root.right;
                 }
             }
             return dummy;
