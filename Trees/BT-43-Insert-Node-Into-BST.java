@@ -1,17 +1,28 @@
 import java.util.*;
 
-//https://leetcode.com/problems/validate-binary-search-tree/
+//https://leetcode.com/problems/insert-into-a-binary-search-tree/
 class Solution {
-    //Can also use inorder traversal and see if the list is sorted.
-    public boolean isValidBST(TreeNode root) {
-        return validate(root, Long.MIN_VALUE, Long.MAX_VALUE);
+    public TreeNode insertIntoBST(TreeNode root, int val) {
+        if(root == null) return new TreeNode(val);
+        insert(root, val);
+        return root;
     }
 
-    boolean validate(TreeNode node, long min, long max) {
-        if(node == null) return true;
-        if(node.val <= min || node.val >= max) return false;
-
-        return validate(node.left, min, node.val) && validate(node.right, node.val, max);
+    void insert(TreeNode node, int val) {
+        if(val > node.val) {
+            if(node.right == null) {
+                node.right = new TreeNode(val);
+                return;
+            }
+            insert(node.right, val);
+        }
+        else {
+            if(node.left == null) {
+                node.left = new TreeNode(val);
+                return;
+            }
+            insert(node.left, val);
+        }
     }
 }
 
