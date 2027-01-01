@@ -19,6 +19,8 @@ class Node {
     }
 
     void turnFlagOn() { flag = true; }
+
+    boolean isFlagSet() { return flag; }
 }
 
 class Trie {
@@ -35,15 +37,37 @@ class Trie {
             if(!containsKey(c)) {
                 node.setKey(c, new Node());
             }
-            node = node.getKey();
+            node = node.getKey(c);
         }
+        node.turnFlagOn();
+    }
 
+    boolean checkIfPrefixExists(String word) {
+        Node node = root;
+        for(int i = 0;i < word.length();i++) {
+            char c = word.charAt(i);
+            if(!node.containsKey(c)) return false;
+            node = node.getKey(c);
+        }
+        return node.isFlagSet();
     }
 }
 
 class Solution {
     public String longestString(String[] words) {
-        // code here
+        Trie trie = new Trie();
+        for(String word: words) {
+            trie.insert(word);
+        }
+        String longest = "";
+        for(String word: words) {
+            if(trie.checkIfPrefixExists(work)) {
+                if(longest.length() < word.length()) longest = word;
+                else if(longest.length() == word.length() &&
+                        longest.compareTo(word) < 0) longest = word;
+            }
+        }
+        return longest;
     }
 }
 
