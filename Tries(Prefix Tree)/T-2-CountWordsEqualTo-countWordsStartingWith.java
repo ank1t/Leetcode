@@ -25,6 +25,8 @@ class Node {
     void decreasePrefix() { cntPrefix--; }
 
     int getEnd() { return cntEnd; }
+
+    int getEnd() { return cntPrefix; }
 }
 
 class Trie {
@@ -60,7 +62,15 @@ class Trie {
     }
 
     int countWordsStartingWith(String word) {
-
+        Node node = root;
+        for(int i = 0;i < word.length();i++) {
+            char c = word.charAt(i);
+            if(!node.contains(c)) {
+                return 0;
+            }
+            node = node.getKey(c);
+        }
+        return node.cntPrefix;
     }
 
     void erase(String word) {
