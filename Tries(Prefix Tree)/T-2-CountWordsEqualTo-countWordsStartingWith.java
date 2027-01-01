@@ -26,7 +26,7 @@ class Node {
 
     int getEnd() { return cntEnd; }
 
-    int getEnd() { return cntPrefix; }
+    int getPrefix() { return cntPrefix; }
 }
 
 class Trie {
@@ -70,11 +70,20 @@ class Trie {
             }
             node = node.getKey(c);
         }
-        return node.cntPrefix;
+        return node.getPrefix();
     }
 
     void erase(String word) {
-
+        Node node = root;
+        for(int i = 0;i < word.length();i++) {
+            char c = word.charAt(i);
+            if(!node.contains(c)) {
+                return;
+            }
+            node = node.getKey(c);
+            node.decreasePrefix();
+        }
+        node.decreaseEnd();
     }
 }
 
